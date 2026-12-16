@@ -1,8 +1,10 @@
 {
+  "id": "/CraftStore-/",
   "name": "CraftStore - Apps & Games",
   "short_name": "CraftStore",
   "description": "Download & Publish Android Apps and Games on CraftStore",
-  "start_url": "./index.html",
+  "start_url": "/CraftStore-/index.html",
+  "scope": "/CraftStore-/",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#01875f",
@@ -12,7 +14,13 @@
       "src": "https://cdn-icons-png.flaticon.com/512/888/888857.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/888/888857.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
