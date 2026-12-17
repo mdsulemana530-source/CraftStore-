@@ -7,6 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="CraftStore" />
   <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./logo.png" />
   <title>CraftStore - Download & Publish Apps & Games</title>
   <style>
     :root {
@@ -171,12 +172,7 @@
   <header>
     <div class="top-bar">
       <div class="brand">
-        <svg width="34" height="34" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-          <rect width="100" height="100" rx="22" fill="#01875f"/>
-          <polygon points="32,24 76,50 32,76" fill="#ffffff"/>
-          <polygon points="32,24 54,50 32,76" fill="#a8dab5"/>
-          <polygon points="32,24 76,50 54,50" fill="#34a853"/>
-        </svg>
+        <img src="./logo.png" width="34" height="34" style="border-radius: 8px;" alt="CraftStore Logo" />
         <span>CraftStore</span>
       </div>
       <div class="top-actions">
@@ -345,7 +341,7 @@
         <div class="settings-body" id="secAbout">
           <div class="setting-row">
             <span>CraftStore Version</span>
-            <span style="color:var(--muted); font-size:13px;">1.1.0 (Secure APK)</span>
+            <span style="color:var(--muted); font-size:13px;">1.2.0 (Secure APK)</span>
           </div>
           <div class="setting-row">
             <span>Admin Control Panel</span>
@@ -509,11 +505,11 @@
       filtered.forEach(a => {
         const card = document.createElement('div');
         card.className = 'app-card';
-        const safeIcon = isSafeHttpsUrl(a.icon) ? escapeHTML(a.icon) : 'https://cdn-icons-png.flaticon.com/512/888/888857.png';
+        const safeIcon = isSafeHttpsUrl(a.icon) ? escapeHTML(a.icon) : './logo.png';
         const safeLink = isSafeHttpsUrl(a.link) ? a.link : '#';
 
         card.innerHTML = `
-          <img class="app-icon" src="${safeIcon}" onerror="this.src='https://cdn-icons-png.flaticon.com/512/888/888857.png'" />
+          <img class="app-icon" src="${safeIcon}" onerror="this.src='./logo.png'" />
           <div class="app-info">
             <div class="app-title">${escapeHTML(a.name)}</div>
             <div class="app-dev">${escapeHTML(a.dev)}</div>
@@ -531,14 +527,14 @@
     };
 
     window.openDetailModal = function(a) {
-      const safeIcon = isSafeHttpsUrl(a.icon) ? escapeHTML(a.icon) : 'https://cdn-icons-png.flaticon.com/512/888/888857.png';
+      const safeIcon = isSafeHttpsUrl(a.icon) ? escapeHTML(a.icon) : './logo.png';
       const safeLink = isSafeHttpsUrl(a.link) ? a.link : '#';
 
       const detailBox = document.getElementById('detailContent');
       detailBox.innerHTML = `
         <button class="close-btn" onclick="closeModal('detailModal')">&times;</button>
         <div style="display:flex; gap:14px; align-items:center; margin-bottom:14px;">
-          <img src="${safeIcon}" style="width:72px; height:72px; border-radius:16px;" onerror="this.src='https://cdn-icons-png.flaticon.com/512/888/888857.png'" />
+          <img src="${safeIcon}" style="width:72px; height:72px; border-radius:16px;" onerror="this.src='./logo.png'" />
           <div>
             <h3>${escapeHTML(a.name)}</h3>
             <p style="color:#01875f; font-size:13px; font-weight:600;">${escapeHTML(a.dev)}</p>
